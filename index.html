@@ -1393,13 +1393,26 @@
   const keyOf = q => q.q;
   function pickQuestions(grade, cats) {
     const usedSet = new Set(used);
-    const pool = BANK.filter(q =>
-      (grade === 'mix' || q.g === +grade) && cats.includes(q.c)
-    );
 
-    const fresh = shuffle(pool.filter(q => !usedSet.has(keyOf(q))));
-    const old   = shuffle(pool.filter(q => usedSet.has(keyOf(q))));
-    const out   = [...fresh, ...old].slice(0, Math.min(ROUND, pool.length));
+    const pickFromList = (list, count) => {
+      const fresh = shuffle(list.filter(q => !usedSet.has(keyOf(q))));
+      const old   = shuffle(list.filter(q => usedSet.has(keyOf(q))));
+      return [...fresh, ...old].slice(0, count);
+    };
+
+    let out = [];
+    if (grade === 'mix') {
+      // Ia garantat câte 5 întrebări din fiecare clasă (V, VI, VII, VIII) = 20 total
+      const perGrade = Math.ceil(ROUND / 4);
+      for (let g = 0; g < 4; g++) {
+        const gPool = BANK.filter(q => q.g === g && cats.includes(q.c));
+        out.push(...pickFromList(gPool, perGrade));
+      }
+      out = shuffle(out).slice(0, ROUND);
+    } else {
+      const pool = BANK.filter(q => q.g === +grade && cats.includes(q.c));
+      out = pickFromList(pool, Math.min(ROUND, pool.length));
+    }
 
     used = [...used.filter(k => !out.some(q => keyOf(q) === k)), ...out.map(keyOf)];
     return shuffle(out);
