@@ -521,8 +521,8 @@
   }
   .q-foot-right { display: flex; gap: 10px; flex-wrap: wrap; margin-left: auto; }
 
-  /* ══════════════════════════════════════════════════════════════════════════
-     ADAPTARE NATIVĂ PENTRU TELEFON (Portret) – folosește strict clasele reale!
+ /* ══════════════════════════════════════════════════════════════════════════
+     ADAPTARE NATIVĂ PENTRU TELEFON (Portret) – Fundal + Spiriduș + Globuri rotunde
      ══════════════════════════════════════════════════════════════════════════ */
   @media (max-width: 760px) and (orientation: portrait) {
     .viewport {
@@ -530,11 +530,11 @@
       flex-direction: column;
       justify-content: flex-start;
       align-items: center;
-      padding: 8px 8px 16px;
+      padding: 8px 8px 18px;
       overflow-y: auto;
+      background: #0a1428 url("fundal.jpeg") center top / cover no-repeat;
     }
 
-    /* Scena devine coloană verticală naturală: Butoane -> Brad mare -> Pergament -> Categorii */
     .stage {
       width: 100%;
       height: auto;
@@ -548,7 +548,7 @@
       gap: 8px;
     }
 
-    /* 1. Barele de sus așezate curat în flux normal */
+    /* 1. Barele de sus */
     .logo-spot { display: none; }
     .top-controls, .hud-right {
       position: static;
@@ -565,47 +565,70 @@
     .pill-score b { font-size: 14px; }
     .mini-btn { width: 30px; height: 30px; font-size: 13px; border-width: 1.5px; }
 
-    /* 2. Arena bradului: mare, proporțională, cu zoom centrat pe brad ca globurile să fie mari! */
+    /* 2. Arena bradului: păstrează fundalul, bradul mare și spiridușul vizibil */
     .tree-arena {
       position: relative;
       width: 100%;
-      aspect-ratio: 1 / 1.02;
-      background: #0a1428 url("fundal.jpg") 46% center / cover no-repeat;
+      aspect-ratio: 1 / 1.08;
+      background: rgba(10, 20, 40, 0.35) url("fundal.jpeg") 45% center / cover no-repeat;
       border-radius: 18px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, .55);
+      border: 1.5px solid rgba(255, 255, 255, .18);
       overflow: hidden;
       flex-shrink: 0;
     }
-    /* Mărim și centrăm bradul (#sceneSvg, #baubles, .star-top, #fx) în arena pătrată */
+
+    /* Zoom centrat pe brad, păstrând proporția 16:9 ca globurile să rămână ROTUNDE! */
     #sceneSvg, #baubles, #fx {
       position: absolute;
-      left: -34%;
-      top: -1%;
-      width: 180%;
-      height: 112%;
+      left: -40%;
+      top: 0%;
+      width: 192%;
+      height: 100%;
     }
+
+    /* Globuri perfect rotunde */
+    .bauble {
+      border-width: 1.5px;
+      height: auto !important;
+      aspect-ratio: 1 / 1;
+    }
+    .bauble-num { font-size: 13px; }
+    .bauble.is-done::after { font-size: 15px; }
+
     .star-top {
       left: 42%;
       top: 1%;
-      width: 13%;
+      width: 14%;
       height: 12%;
     }
-    /* Ascundem cronicarul, stâlpul rătăcit și cadourile tăiate pe margini în acest cadru */
-    .elf-spot, .speech, .pole-svg, .elf-svg, .gifts-svg {
-      display: none !important;
+
+    /* Aducem spiridușul (cronicarul) în stânga-jos lângă brad! */
+    .elf-svg {
+      display: block !important;
+      transform: translate(395px, 605px) scale(0.95) !important;
     }
-    /* Globuri mari și lizibile pe mobil */
-    .bauble {
+    .elf-spot {
+      display: block !important;
+      left: 3%;
+      top: 64%;
+      width: 22%;
+      height: 32%;
+    }
+    .speech {
+      left: 4%;
+      top: 46%;
+      max-width: 58%;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 10px;
       border-width: 1.5px;
     }
-    .bauble-num {
-      font-size: 13px;
-    }
-    .bauble.is-done::after {
-      font-size: 15px;
-    }
 
-    /* 3. Pergamentul coboară curat sub brad pe toată lățimea */
+    /* Ascundem doar stâlpul din dreapta (mutat jos ca ecusoane) */
+    .pole-svg { display: none !important; }
+
+    /* 3. Pergamentul coboară sub brad */
     .parchment {
       position: static;
       width: 100%;
@@ -622,7 +645,7 @@
     .parchment .p-team { font-size: 16px; }
     .board li { font-size: 13px; padding: 5px 8px; }
 
-    /* 4. Cele 5 categorii devin o grilă curată de ecusoane sub pergament */
+    /* 4. Cele 5 categorii sub pergament */
     #cats {
       position: static;
       width: 100%;
@@ -659,26 +682,18 @@
       font-size: 11px;
     }
 
-    /* 5. Ferestrele (Meniu & Întrebări) optimizate pentru portret, cu Continuă lipit jos */
-    dialog {
-      max-width: 95vw;
-      margin: auto;
-    }
-    .card {
-      padding: 15px 14px 12px;
-      max-height: 85dvh;
-    }
+    /* 5. Ferestrele modale optimizate pentru mobil */
+    dialog { max-width: 95vw; margin: auto; }
+    .card { padding: 15px 14px 12px; max-height: 85dvh; }
     .setup-head h1 { font-size: 20px; }
     .setup-head p { font-size: 13px; }
     .chip span { padding: 7px 11px; font-size: 13px; }
-
     .q-text { margin: 10px 0 12px; font-size: 18px; line-height: 1.3; }
     .q-options { gap: 8px; }
     .opt-btn { padding: 10px 12px; gap: 10px; font-size: 15px; border-radius: 12px; }
     .opt-btn .key { width: 28px; height: 28px; font-size: 13px; }
     .q-feedback { margin-top: 10px; padding: 10px 12px; font-size: 14px; }
     .q-feedback small { font-size: 13px; }
-
     .q-foot {
       position: sticky;
       bottom: -12px;
