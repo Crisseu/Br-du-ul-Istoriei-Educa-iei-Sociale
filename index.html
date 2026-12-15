@@ -29,7 +29,7 @@
     user-select: none;
   }
 
-  /* ── Scena 16:9 încadrată complet în ecran ── */
+  /* ── Scena 16:9 încadrată complet în ecran (Tablă / Laptop) ── */
   .viewport {
     position: fixed; inset: 0;
     display: grid; place-items: center;
@@ -44,6 +44,9 @@
     border-radius: clamp(0px, 1vw, 14px);
     box-shadow: 0 24px 80px rgba(0, 0, 0, .65);
     overflow: hidden;
+  }
+  .tree-arena {
+    position: absolute; inset: 0; width: 100%; height: 100%;
   }
   #sceneSvg {
     position: absolute; inset: 0; width: 100%; height: 100%;
@@ -518,37 +521,41 @@
   }
   .q-foot-right { display: flex; gap: 10px; flex-wrap: wrap; margin-left: auto; }
 
-  /* ── Adaptare NATIVĂ pentru TELEFON (Portret) ── */
+  /* ══════════════════════════════════════════════════════════════════════════
+     ADAPTARE NATIVĂ PENTRU TELEFON (Portret) – folosește strict clasele reale!
+     ══════════════════════════════════════════════════════════════════════════ */
   @media (max-width: 760px) and (orientation: portrait) {
     .viewport {
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
       align-items: center;
-      padding: 8px 8px 14px;
+      padding: 8px 8px 16px;
       overflow-y: auto;
     }
 
-    /* Scena devine o coloană verticală naturală: Bara sus -> Brad mare -> Categorii jos */
+    /* Scena devine coloană verticală naturală: Butoane -> Brad mare -> Pergament -> Categorii */
     .stage {
       width: 100%;
       height: auto;
-      aspect-ratio: auto;
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      overflow: visible;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      overflow: visible;
     }
 
-    /* 1. Bara de control de sus (în flux normal, nu suprapusă) */
+    /* 1. Barele de sus așezate curat în flux normal */
     .logo-spot { display: none; }
     .top-controls, .hud-right {
       position: static;
       width: 100%;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
     }
     .wood-btn, .pill {
       font-size: 12px;
@@ -558,57 +565,78 @@
     .pill-score b { font-size: 14px; }
     .mini-btn { width: 30px; height: 30px; font-size: 13px; border-width: 1.5px; }
 
-    /* 2. Scena bradului: păstrează raportul natural al bradului, mare și ușor de atins */
-    .scene-svg {
+    /* 2. Arena bradului: mare, proporțională, cu zoom centrat pe brad ca globurile să fie mari! */
+    .tree-arena {
       position: relative;
       width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 10.5;
-      border-radius: 16px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+      aspect-ratio: 1 / 1.02;
+      background: #0a1428 url("fundal.jpg") 46% center / cover no-repeat;
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .55);
+      overflow: hidden;
       flex-shrink: 0;
     }
-    /* Globurile se poziționează strict raportat la containerul bradului (.tree-layer) */
-    .tree-layer {
+    /* Mărim și centrăm bradul (#sceneSvg, #baubles, .star-top, #fx) în arena pătrată */
+    #sceneSvg, #baubles, #fx {
       position: absolute;
-      top: 46px; /* sub bara de sus */
-      left: 0;
-      width: 100%;
-      aspect-ratio: 16 / 10.5;
-      pointer-events: none;
+      left: -34%;
+      top: -1%;
+      width: 180%;
+      height: 112%;
     }
-    /* Ajustăm ușor scara bradului din SVG ca să umple frumos lățimea pe mobil */
-    .ornament {
-      width: 7.4cqw;
-      margin-left: -3.7cqw;
-      margin-top: -4.2cqw;
+    .star-top {
+      left: 42%;
+      top: 1%;
+      width: 13%;
+      height: 12%;
     }
-    .ornament .num { font-size: 3.1cqw; }
-
-    /* Ascundem cronicarul, stâlpul rătăcit și pergamentul mic (le înlocuim curat sub brad) */
-    .chronicler-wrap,
-    .signpost-pole,
-    .mission-scroll {
+    /* Ascundem cronicarul, stâlpul rătăcit și cadourile tăiate pe margini în acest cadru */
+    .elf-spot, .speech, .pole-svg, .elf-svg, .gifts-svg {
       display: none !important;
     }
+    /* Globuri mari și lizibile pe mobil */
+    .bauble {
+      border-width: 1.5px;
+    }
+    .bauble-num {
+      font-size: 13px;
+    }
+    .bauble.is-done::after {
+      font-size: 15px;
+    }
 
-    /* 3. Cele 5 indicatoare devin o grilă curată de ecusoane SUB brad */
-    .signposts {
+    /* 3. Pergamentul coboară curat sub brad pe toată lățimea */
+    .parchment {
+      position: static;
+      width: 100%;
+      height: auto;
+      padding: 11px 14px;
+      border-width: 2px;
+      border-radius: 14px;
+      gap: 4px;
+    }
+    .parchment .p-grade { font-size: 11px; padding: 3px 10px; }
+    .parchment .p-main { font-size: 15px; }
+    .parchment .p-small { font-size: 12px; }
+    .parchment .p-turn { font-size: 12px; }
+    .parchment .p-team { font-size: 16px; }
+    .board li { font-size: 13px; padding: 5px 8px; }
+
+    /* 4. Cele 5 categorii devin o grilă curată de ecusoane sub pergament */
+    #cats {
       position: static;
       width: 100%;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 6px;
-      margin-top: 2px;
-      pointer-events: auto;
     }
-    .sign {
+    .cat {
       position: static !important;
       left: auto !important;
       top: auto !important;
-      transform: none !important;
-      font-size: 12px;
+      width: auto !important;
+      height: auto !important;
       padding: 6px 10px;
       border-radius: 12px;
       border-width: 1.5px;
@@ -617,18 +645,21 @@
       max-width: calc(50% - 3px);
       justify-content: space-between;
     }
-    .sign:last-child {
+    .cat:last-child {
       flex: 1 1 100%;
       max-width: 100%;
       justify-content: center;
     }
-    .sign .badge {
-      min-width: 22px;
-      height: 22px;
+    .cat-label { font-size: 12px; max-width: none; }
+    .cat .badge {
+      position: static;
+      transform: none;
+      min-width: 20px;
+      height: 20px;
       font-size: 11px;
     }
 
-    /* 4. Ferestrele (Meniu & Întrebări) optimizate pentru portret, cu Continuă lipit jos */
+    /* 5. Ferestrele (Meniu & Întrebări) optimizate pentru portret, cu Continuă lipit jos */
     dialog {
       max-width: 95vw;
       margin: auto;
@@ -659,6 +690,7 @@
     }
     .btn { padding: 11px 16px; font-size: 15px; }
   }
+
   /* ── Ecranul de final & diplomă ── */
   .end-head { text-align: center; }
   .stars { font-size: clamp(34px, 5vw, 48px); letter-spacing: 6px; margin-bottom: 4px; }
@@ -778,85 +810,11 @@
 
 <div class="viewport">
   <main class="stage" id="stage" aria-label="Brăduțul Istoriei și Educației Sociale – scenă interactivă">
-    <!-- Decorul desenat vectorial -->
-    <svg id="sceneSvg" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="treeGrad1" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#2a8c50"/>
-          <stop offset="100%" stop-color="#124d29"/>
-        </linearGradient>
-        <linearGradient id="treeGrad2" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#237a44"/>
-          <stop offset="100%" stop-color="#0e3d20"/>
-        </linearGradient>
-        <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fff4a3" stop-opacity="0.9"/>
-          <stop offset="100%" stop-color="#ffd042" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-
-      <!-- Stâlpul indicatoarelor din dreapta -->
-      <rect x="1508" y="265" width="24" height="535" rx="8" fill="#4a280e"/>
-      <rect x="1512" y="265" width="7" height="535" fill="#693b18"/>
-
-      <!-- Trunchiul bradului și umbra pe zăpadă -->
-      <ellipse cx="768" cy="812" rx="170" ry="26" fill="#08142a" opacity="0.38"/>
-      <rect x="735" y="715" width="66" height="95" rx="8" fill="#593215"/>
-
-      <!-- Straturile bradului -->
-      <path d="M768,510 L425,735 Q595,765 768,745 Q940,765 1145,735 Z" fill="url(#treeGrad2)"/>
-      <path d="M768,385 L465,615 Q615,642 768,622 Q920,642 1085,615 Z" fill="url(#treeGrad1)"/>
-      <path d="M768,265 L515,485 Q640,510 768,492 Q895,510 1025,485 Z" fill="url(#treeGrad2)"/>
-      <path d="M768,160 L570,355 Q668,375 768,360 Q868,375 965,355 Z" fill="url(#treeGrad1)"/>
-      <path d="M768,78 L635,235 Q700,250 768,238 Q835,250 900,235 Z" fill="url(#treeGrad2)"/>
-
-      <!-- Ghirlande aurii -->
-      <path d="M645,235 Q768,285 890,235" fill="none" stroke="#f4c44e" stroke-width="5" stroke-dasharray="10 8" opacity="0.8"/>
-      <path d="M580,355 Q768,425 955,355" fill="none" stroke="#f4c44e" stroke-width="6" stroke-dasharray="12 9" opacity="0.8"/>
-      <path d="M525,485 Q768,565 1015,485" fill="none" stroke="#f4c44e" stroke-width="6" stroke-dasharray="12 9" opacity="0.8"/>
-      <path d="M475,615 Q768,705 1075,615" fill="none" stroke="#f4c44e" stroke-width="7" stroke-dasharray="14 10" opacity="0.8"/>
-
-      <!-- Cadouri sub brad -->
-      <rect x="615" y="758" width="68" height="54" rx="6" fill="#c8262d"/>
-      <rect x="643" y="758" width="12" height="54" fill="#f4c44e"/>
-      <rect x="615" y="779" width="68" height="12" fill="#f4c44e"/>
-
-      <rect x="855" y="764" width="76" height="48" rx="6" fill="#1f4e9c"/>
-      <rect x="887" y="764" width="12" height="48" fill="#ffd966"/>
-      <rect x="855" y="782" width="76" height="12" fill="#ffd966"/>
-
-      <!-- Steaua din vârful bradului -->
-      <circle cx="768" cy="64" r="65" fill="url(#starGlow)"/>
-      <polygon points="768,14 782,46 817,50 790,73 798,107 768,89 738,107 746,73 719,50 754,46" fill="#ffd447" stroke="#fff3b0" stroke-width="3"/>
-
-      <!-- Cronicarul -->
-      <g transform="translate(205, 345)">
-        <path d="M25,135 Q55,115 85,135 L102,225 L8,225 Z" fill="#1f7a44"/>
-        <rect x="49" y="130" width="12" height="95" fill="#c8262d"/>
-        <rect x="18" y="178" width="74" height="12" rx="4" fill="#3b200c"/>
-        <rect x="47" y="175" width="16" height="18" rx="3" fill="#f4c44e"/>
-        <circle cx="55" cy="95" r="34" fill="#ffd7b5"/>
-        <circle cx="43" cy="90" r="4" fill="#1b2436"/>
-        <circle cx="67" cy="90" r="4" fill="#1b2436"/>
-        <path d="M44,106 Q55,116 66,106" fill="none" stroke="#9e1b21" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M18,76 Q55,10 102,42 Q82,68 92,76 Z" fill="#c8262d"/>
-        <rect x="16" y="68" width="78" height="14" rx="7" fill="#fffdf8"/>
-        <circle cx="104" cy="43" r="9" fill="#f4c44e"/>
-      </g>
-    </svg>
-
-    <canvas id="fx" aria-hidden="true"></canvas>
-
     <!-- Emblema -->
     <button type="button" class="logo-spot" id="logo" title="Brăduțul Istoriei și Educației Sociale" aria-label="Brăduțul Istoriei și Educației Sociale">
       <strong>📜 Brăduțul Cunoașterii</strong>
       <span>Istorie &amp; Ed. Socială</span>
     </button>
-
-    <!-- Steaua și cronicarul -->
-    <button type="button" class="star-top" id="starTop" title="Steaua cunoașterii" aria-label="Steaua cunoașterii"></button>
-    <button type="button" class="elf-spot" id="elf" title="Vorbește cu cronicarul" aria-label="Cronicarul bradului"></button>
-    <div class="speech" id="bubble" role="status" aria-live="polite"></div>
 
     <!-- Butoanele de sus -->
     <div class="top-controls">
@@ -873,12 +831,94 @@
       <button type="button" class="mini-btn" id="btnFull"  title="Ecran complet (F)" aria-label="Ecran complet">⛶</button>
     </div>
 
-    <!-- Cele 20 de globuri și indicatoarele de categorii -->
-    <div id="baubles"></div>
-    <div id="cats" aria-hidden="true"></div>
+    <!-- Arena bradului (se încadrează pe tot ecranul pe telefon!) -->
+    <div class="tree-arena" id="treeArena">
+      <svg id="sceneSvg" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="treeGrad1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2a8c50"/>
+            <stop offset="100%" stop-color="#124d29"/>
+          </linearGradient>
+          <linearGradient id="treeGrad2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#237a44"/>
+            <stop offset="100%" stop-color="#0e3d20"/>
+          </linearGradient>
+          <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff4a3" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#ffd042" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
 
-    <!-- Pergamentul din stânga-jos -->
+        <!-- Stâlpul indicatoarelor din dreapta -->
+        <g class="pole-svg">
+          <rect x="1508" y="265" width="24" height="535" rx="8" fill="#4a280e"/>
+          <rect x="1512" y="265" width="7" height="535" fill="#693b18"/>
+        </g>
+
+        <!-- Trunchiul bradului și umbra pe zăpadă -->
+        <ellipse cx="768" cy="812" rx="170" ry="26" fill="#08142a" opacity="0.38"/>
+        <rect x="735" y="715" width="66" height="95" rx="8" fill="#593215"/>
+
+        <!-- Straturile bradului -->
+        <path d="M768,510 L425,735 Q595,765 768,745 Q940,765 1145,735 Z" fill="url(#treeGrad2)"/>
+        <path d="M768,385 L465,615 Q615,642 768,622 Q920,642 1085,615 Z" fill="url(#treeGrad1)"/>
+        <path d="M768,265 L515,485 Q640,510 768,492 Q895,510 1025,485 Z" fill="url(#treeGrad2)"/>
+        <path d="M768,160 L570,355 Q668,375 768,360 Q868,375 965,355 Z" fill="url(#treeGrad1)"/>
+        <path d="M768,78 L635,235 Q700,250 768,238 Q835,250 900,235 Z" fill="url(#treeGrad2)"/>
+
+        <!-- Ghirlande aurii -->
+        <path d="M645,235 Q768,285 890,235" fill="none" stroke="#f4c44e" stroke-width="5" stroke-dasharray="10 8" opacity="0.8"/>
+        <path d="M580,355 Q768,425 955,355" fill="none" stroke="#f4c44e" stroke-width="6" stroke-dasharray="12 9" opacity="0.8"/>
+        <path d="M525,485 Q768,565 1015,485" fill="none" stroke="#f4c44e" stroke-width="6" stroke-dasharray="12 9" opacity="0.8"/>
+        <path d="M475,615 Q768,705 1075,615" fill="none" stroke="#f4c44e" stroke-width="7" stroke-dasharray="14 10" opacity="0.8"/>
+
+        <!-- Cadouri sub brad -->
+        <g class="gifts-svg">
+          <rect x="615" y="758" width="68" height="54" rx="6" fill="#c8262d"/>
+          <rect x="643" y="758" width="12" height="54" fill="#f4c44e"/>
+          <rect x="615" y="779" width="68" height="12" fill="#f4c44e"/>
+
+          <rect x="855" y="764" width="76" height="48" rx="6" fill="#1f4e9c"/>
+          <rect x="887" y="764" width="12" height="48" fill="#ffd966"/>
+          <rect x="855" y="782" width="76" height="12" fill="#ffd966"/>
+        </g>
+
+        <!-- Steaua din vârful bradului -->
+        <circle cx="768" cy="64" r="65" fill="url(#starGlow)"/>
+        <polygon points="768,14 782,46 817,50 790,73 798,107 768,89 738,107 746,73 719,50 754,46" fill="#ffd447" stroke="#fff3b0" stroke-width="3"/>
+
+        <!-- Cronicarul -->
+        <g class="elf-svg" transform="translate(205, 345)">
+          <path d="M25,135 Q55,115 85,135 L102,225 L8,225 Z" fill="#1f7a44"/>
+          <rect x="49" y="130" width="12" height="95" fill="#c8262d"/>
+          <rect x="18" y="178" width="74" height="12" rx="4" fill="#3b200c"/>
+          <rect x="47" y="175" width="16" height="18" rx="3" fill="#f4c44e"/>
+          <circle cx="55" cy="95" r="34" fill="#ffd7b5"/>
+          <circle cx="43" cy="90" r="4" fill="#1b2436"/>
+          <circle cx="67" cy="90" r="4" fill="#1b2436"/>
+          <path d="M44,106 Q55,116 66,106" fill="none" stroke="#9e1b21" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M18,76 Q55,10 102,42 Q82,68 92,76 Z" fill="#c8262d"/>
+          <rect x="16" y="68" width="78" height="14" rx="7" fill="#fffdf8"/>
+          <circle cx="104" cy="43" r="9" fill="#f4c44e"/>
+        </g>
+      </svg>
+
+      <canvas id="fx" aria-hidden="true"></canvas>
+
+      <!-- Steaua și cronicarul -->
+      <button type="button" class="star-top" id="starTop" title="Steaua cunoașterii" aria-label="Steaua cunoașterii"></button>
+      <button type="button" class="elf-spot" id="elf" title="Vorbește cu cronicarul" aria-label="Cronicarul bradului"></button>
+      <div class="speech" id="bubble" role="status" aria-live="polite"></div>
+
+      <!-- Cele 20 de globuri -->
+      <div id="baubles"></div>
+    </div>
+
+    <!-- Pergamentul din stânga-jos (coboară sub brad pe telefon) -->
     <aside class="parchment" id="parchment" aria-live="polite"></aside>
+
+    <!-- Indicatoarele de categorii -->
+    <div id="cats" aria-hidden="true"></div>
   </main>
 </div>
 
@@ -1072,8 +1112,8 @@
   const GRADE_SHORT = ['Clasa a V-a', 'Clasa a VI-a', 'Clasa a VII-a', 'Clasa a VIII-a'];
   const GRADE_SUB = [
     'Istorie antică & Drepturile copilului',
-    'Istorie medievală/modernă & Ed. interculturală',
-    'Istorie modernă/contemporană & Cetățenie democratică',
+    'Istorie universală (sec. XV–XIX) & Ed. interculturală',
+    'Istorie contemporană & Cetățenie democratică',
     'Istoria românilor & Ed. economico-financiară'
   ];
   const TEAMS = [
@@ -1301,7 +1341,7 @@
     }
   }
 
-  const stage = $('#stage');
+  const arena = $('#treeArena');
   const dlgSetup = $('#dlgSetup'), dlgQ = $('#dlgQ'), dlgHelp = $('#dlgHelp'), dlgEnd = $('#dlgEnd');
 
   const baubleEls = SPOTS.map(([x, y, r], i) => {
@@ -1338,19 +1378,13 @@
   const keyOf = q => q.q;
   function pickQuestions(grade, cats) {
     const usedSet = new Set(used);
-    const gradePool = grade === 'mix'
-      ? BANK
-      : BANK.filter(q => q.g === +grade);
+    const pool = BANK.filter(q =>
+      (grade === 'mix' || q.g === +grade) && cats.includes(q.c)
+    );
 
-    let filtered = gradePool.filter(q => cats.includes(q.c));
-    if (filtered.length < ROUND && grade !== 'mix') {
-      const extra = gradePool.filter(q => !cats.includes(q.c));
-      filtered = [...filtered, ...shuffle(extra)];
-    }
-
-    const fresh = shuffle(filtered.filter(q => !usedSet.has(keyOf(q))));
-    const old   = shuffle(filtered.filter(q => usedSet.has(keyOf(q))));
-    const out   = [...fresh, ...old].slice(0, ROUND);
+    const fresh = shuffle(pool.filter(q => !usedSet.has(keyOf(q))));
+    const old   = shuffle(pool.filter(q => usedSet.has(keyOf(q))));
+    const out   = [...fresh, ...old].slice(0, Math.min(ROUND, pool.length));
 
     used = [...used.filter(k => !out.some(q => keyOf(q) === k)), ...out.map(keyOf)];
     return shuffle(out);
@@ -1444,7 +1478,7 @@
     const f = document.createElement('div');
     f.className = 'floater'; f.textContent = text;
     f.style.left = px(x, W); f.style.top = px(y, H);
-    stage.appendChild(f); setTimeout(() => f.remove(), 1400);
+    arena.appendChild(f); setTimeout(() => f.remove(), 1400);
   }
 
   let cur = null;
