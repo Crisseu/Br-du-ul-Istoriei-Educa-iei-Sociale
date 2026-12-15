@@ -518,77 +518,47 @@
   }
   .q-foot-right { display: flex; gap: 10px; flex-wrap: wrap; margin-left: auto; }
 
-  /* ── Adaptare completă pentru TELEFON (Portret) ── */
+  /* ── Adaptare curată pentru TELEFON (Portret) – păstrează scena 16:9 intactă ── */
   @media (max-width: 760px) and (orientation: portrait) {
     .viewport {
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      padding: 8px;
-      overflow-y: auto;
+      justify-content: center;
+      padding: 6px;
     }
     .stage {
       width: 100%;
       height: auto;
-      aspect-ratio: 16 / 10;
-      margin-top: 44px;
-      border-radius: 14px;
+      aspect-ratio: 16 / 9;
       overflow: visible;
     }
+    /* Bara de butoane așezată curat deasupra scenei, fără să se încalece */
     .logo-spot { display: none; }
-    .top-controls { left: 0; top: -40px; gap: 6px; }
-    .wood-btn { font-size: 12px; padding: 6px 10px; border-width: 1px; }
-    .hud-right { right: 0; top: -40px; gap: 5px; }
-    .pill { font-size: 12px; padding: 5px 9px; border-width: 1px; }
-    .pill-score b { font-size: 14px; }
-    .mini-btn { width: 28px; height: 28px; font-size: 13px; border-width: 1px; }
-
-    .bauble-num { font-size: 2.3vw; }
-
-    .parchment {
-      position: static;
-      width: 100%;
-      height: auto;
-      margin-top: calc(56% + 12px);
-      padding: 12px 14px;
-      border-width: 2px;
-      border-radius: 14px;
+    .top-controls {
+      left: 0; top: -38px; gap: 5px;
     }
-    .parchment .p-grade { font-size: 11px; padding: 3px 10px; }
-    .parchment .p-main { font-size: 15px; }
-    .parchment .p-small { font-size: 12px; }
-    .parchment .p-turn { font-size: 12px; }
-    .parchment .p-team { font-size: 16px; }
-    .board li { font-size: 13px; padding: 5px 8px; }
+    .wood-btn {
+      font-size: 11px; padding: 5px 8px; border-width: 1px;
+    }
+    #btnSound { display: none; }
+    .hud-right {
+      right: 0; top: -38px; gap: 4px;
+    }
+    .pill {
+      font-size: 11px; padding: 5px 8px; border-width: 1px;
+    }
+    .pill-score b { font-size: 13px; }
+    .mini-btn { width: 26px; height: 26px; font-size: 12px; border-width: 1px; }
 
-    #cats {
-      position: static;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-      justify-content: center;
+    /* Ferestrele (Meniu & Întrebări) optimizate pentru portret, cu butonul Continuă lipit jos */
+    dialog {
+      max-width: 95vw;
+      margin: auto;
     }
-    .cat {
-      position: static !important;
-      width: auto !important;
-      height: auto !important;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border-width: 1.5px;
-      gap: 6px;
+    .card {
+      padding: 15px 14px 12px;
+      max-height: 84dvh;
     }
-    .cat-label { font-size: 12px; max-width: none; }
-    .cat .badge {
-      position: static;
-      transform: none;
-      min-width: 18px;
-      height: 18px;
-      font-size: 11px;
-    }
-
-    dialog { max-width: 95vw; margin: auto; }
-    .card { padding: 16px 14px 12px; max-height: 84dvh; }
     .setup-head h1 { font-size: 20px; }
     .setup-head p { font-size: 13px; }
     .chip span { padding: 7px 11px; font-size: 13px; }
